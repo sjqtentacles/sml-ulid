@@ -40,7 +40,8 @@ sig
      valid (round-trippable) 48-bit-timestamp + 80-bit-randomness pair. *)
   val decode : string -> {timestampMs : IntInf.int, randomness : Word8Vector.vector} option
 
-  (* lexicographic string order; for two canonical ULID strings this is
-     exactly chronological order (per the spec). *)
+  (* lexicographic string order, ignoring letter case as `decode` does; for
+     any two strings that `decode` accepts this is exactly chronological order
+     (per the spec), and EQUAL means they decode to the same value. *)
   val compare : string * string -> order
 end
