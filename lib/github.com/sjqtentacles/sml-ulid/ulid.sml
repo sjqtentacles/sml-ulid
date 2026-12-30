@@ -91,5 +91,8 @@ struct
           end
       end
 
-  fun compare (a : string, b : string) : order = String.compare (a, b)
+  (* `decode` folds case, so the order has to as well: 'a' (value 10) must sort
+     before 'B' (value 11). *)
+  fun compare (a : string, b : string) : order =
+    String.collate (fn (x, y) => Char.compare (Char.toUpper x, Char.toUpper y)) (a, b)
 end

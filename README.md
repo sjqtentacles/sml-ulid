@@ -32,7 +32,8 @@ sig
      Crockford-Base32 characters representing a round-trippable value. *)
   val decode : string -> {timestampMs : IntInf.int, randomness : Word8Vector.vector} option
 
-  (* Lexicographic string order == chronological order for ULID strings. *)
+  (* Lexicographic string order, ignoring letter case as decode does ==
+     chronological order for any strings that decode accepts. *)
   val compare : string * string -> order
 end
 ```
@@ -105,14 +106,14 @@ examples/
   demo.sml       fixed (timestamp, randomness) walkthrough
 test/
   harness.sml    shared assertion harness
-  test.sml       canonical spec vectors + hand-computed vectors (39 checks)
+  test.sml       canonical spec vectors + hand-computed vectors (44 checks)
   entry.sml / main.sml
 tools/polybuild  Poly/ML build wrapper
 ```
 
 ## Tests
 
-39 deterministic checks: the two worked example strings from the
+44 deterministic checks: the two worked example strings from the
 [ULID spec](https://github.com/ulid/spec) used as a decode/re-encode
 round-trip oracle; hand-computed `(timestampMs, randomness) -> string`
 vectors derived from the spec's bit-packing algorithm (including the

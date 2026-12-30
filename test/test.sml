@@ -201,6 +201,17 @@ struct
                | adjacentIncreasing (a :: b :: rest) =
                    U.compare (a, b) = LESS andalso adjacentIncreasing (b :: rest)
            in adjacentIncreasing strs end)
+      (* decode folds case, so compare must too: A = 10 and B = 11 *)
+      val () = check "lower case a (ts 10) before upper case B (ts 11)"
+                 (U.compare ("000000000a0000000000000000", "000000000B0000000000000000") = LESS)
+      val () = check "upper case A (ts 10) before lower case b (ts 11)"
+                 (U.compare ("000000000A0000000000000000", "000000000b0000000000000000") = LESS)
+      val () = check "upper case B (ts 11) after lower case a (ts 10)"
+                 (U.compare ("000000000B0000000000000000", "000000000a0000000000000000") = GREATER)
+      val () = check "same value in different case compares EQUAL"
+                 (U.compare ("01arz3ndektsv4rrffq69g5fav", "01ARZ3NDEKTSV4RRFFQ69G5FAV") = EQUAL)
+      val () = check "digits before lower case letters"
+                 (U.compare ("00000000090000000000000000", "000000000a0000000000000000") = LESS)
     in
       Harness.run ()
     end
